@@ -103,6 +103,8 @@ Os antigos temas com sufixo de imagem são migrados para os dois temas básicos;
 sua preferência é preservada e os diretórios extras ficam no backup.
 O instalador inclui a configuração abaixo da tela nativa, preservando sua autenticação.
 
+Em PHP-FPM, a página `hotsite_layout.hhvm` usa um carregador restrito a ela para exibir as opções extras. Se outro módulo definir `auto_prepend_file` em `/opt/mk-auth/admin/.user.ini`, esse carregador é executado primeiro e preservado, sem alterar `.user.ini`, o módulo existente ou o arquivo nativo protegido.
+
 O título HTML e os metadados de compartilhamento são preenchidos no servidor
 com o nome em Dados do Provedor. Pré-visualizações já armazenadas pelos aplicativos
 podem permanecer antigas até a atualização do cache desses aplicativos.

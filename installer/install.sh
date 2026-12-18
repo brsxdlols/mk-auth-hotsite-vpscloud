@@ -13,7 +13,7 @@ for candidate in "${VPSCLOUD_PHP:-php}" /opt/php8/bin/php /usr/bin/php7.3; do
   if "$candidate" -r 'exit(PHP_VERSION_ID >= 70300 && extension_loaded("mysqli") ? 0 : 1);' >/dev/null 2>&1; then PHP_BIN=$candidate; break; fi
 done
 [ -n "$PHP_BIN" ] || { echo 'É necessário PHP 7.3+ com mysqli.' >&2; exit 1; }
-ROOT_FILES='vpscloud-cadastro.php vpscloud-site.php vpscloud-site-settings.php vpscloud-favicon.php vpscloud-admin-layout.php vpscloud-home.php vpscloud-meta.php planos.php vpscloud-db.php vpscloud-layout.php abgs-data.php abgs-visitor.php abgs-signup.php cadastro-whatsapp.hhvm cadastro-sistema.php vpscloud-config.php'
+ROOT_FILES='vpscloud-admin-prepend.php vpscloud-cadastro.php vpscloud-site.php vpscloud-site-settings.php vpscloud-favicon.php vpscloud-admin-layout.php vpscloud-home.php vpscloud-meta.php planos.php vpscloud-db.php vpscloud-layout.php abgs-data.php abgs-visitor.php abgs-signup.php cadastro-whatsapp.hhvm cadastro-sistema.php vpscloud-config.php'
 for file in $ROOT_FILES; do
   [ -s "$ROOT_DIR/theme/root/$file" ] || { echo "Pacote incompleto: $file" >&2; exit 1; }
   "$PHP_BIN" -l "$ROOT_DIR/theme/root/$file" >/dev/null
@@ -123,6 +123,14 @@ if ! sh "$ROOT_DIR/installer/verify-admin.sh" "$CHECK_URL" "$BACKUP"; then
     cp -p "$BACKUP/admin-htaccess" /opt/mk-auth/admin/.htaccess
   else
     rm -f /opt/mk-auth/admin/.htaccess
+  fi
+  # Remove only our optional FastCGI hook; preserve the public HTTPS routes.
+  if [ -f /etc/apache2/conf-enabled/vpscloud-hotsite.conf ]; then
+    sed '/^# BEGIN VPSCLOUD ADMIN PREPEND$/,/^# END VPSCLOUD ADMIN PREPEND$/d' /etc/apache2/conf-enabled/vpscloud-hotsite.conf > "$BACKUP/apache-without-admin.conf"
+    cp "$BACKUP/apache-without-admin.conf" /etc/apache2/conf-enabled/vpscloud-hotsite.conf
+    if ! apache2ctl configtest || ! apache2ctl graceful; then
+      echo 'Aviso: verifique a configuração administrativa do Apache.' >&2
+    fi
   fi
   echo 'Configuração administrativa anterior restaurada; hotsite e dois layouts mantidos.' >&2
   if ! curl --noproxy '*' --connect-timeout 5 --max-time 20 -fsS "$CHECK_URL/admin/hotsite_layout.hhvm" -o "$BACKUP/admin-restored.html" || [ ! -s "$BACKUP/admin-restored.html" ]; then

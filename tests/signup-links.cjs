@@ -37,6 +37,7 @@ function setup(mode){
  for(const path of ['cadastro','cadastro/','cadastro.hhvm','cadastro.php','cadastro.html'])assert(pattern.test(path));
  for(const path of ['admin/cadastro.hhvm','cadastro-sistema.php','cadastro-whatsapp.hhvm','cadastro-outra'])assert(!pattern.test(path));
  assert(fs.readFileSync(root+'theme/layout/vpscloud/index.html','utf8').includes('href="/cadastro" data-signup-picker'));
- assert(fs.readFileSync(root+'installer/install.sh','utf8').includes("ROOT_FILES='vpscloud-cadastro.php "));
+ const rootFiles=fs.readFileSync(root+'installer/install.sh','utf8').match(/^ROOT_FILES='([^']+)'/m)[1].split(/\s+/);
+ assert(rootFiles.includes('vpscloud-cadastro.php'));
  console.log('PASS shareable URL, both signup modes, modal/back, modified clicks and route aliases');
 })().catch(error=>{console.error(error);process.exitCode=1;});
