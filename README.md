@@ -14,6 +14,12 @@ Instalações e atualizações selecionam **layout-vpscloud-whatsapp** automatic
 
 ## Escolha do cadastro dentro do MK-Auth
 
+### Link para enviar ao cliente
+
+Compartilhe `https://seu-dominio/cadastro` para o cliente escolher o plano e iniciar o cadastro. O endereço antigo `/cadastro.hhvm` e os aliases `/cadastro.php`, `/cadastro.html` e `/cadastro/` também abrem a seleção nos layouts VPS Cloud. O arquivo nativo `cadastro.hhvm` permanece intacto; outros temas continuam usando o cadastro nativo.
+
+O destino do botão Selecionar plano segue o tema ativo: cadastro por WhatsApp em `layout-vpscloud-whatsapp` ou solicitação pelo sistema em `layout-vpscloud-sistema`. No menu da página inicial, Cadastro mantém a seleção em modal e atualiza a URL para `/cadastro`, que pode ser copiada, compartilhada e aberta diretamente.
+
 ### Site próprio / Apontamento
 
 Em **Hotsite → Layout**, escolha **Apontamento — site próprio** na própria lista **Tema**. Clique em **Gravar** para salvar essa escolha; só então aparece o campo de endereço. Preencha e clique em **Salvar apontamento**. A página inicial do domínio do MK-Auth e o atalho **Hotsite Provedor** da tela de login (que abre essa página inicial) redirecionam para o destino configurado. Painel administrativo e Central do Assinante continuam acessíveis.

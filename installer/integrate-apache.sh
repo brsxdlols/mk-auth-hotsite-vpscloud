@@ -18,6 +18,7 @@ cat > "$CONF" <<EOF
 # Managed by MK-Auth Hotsite VPS Cloud.
 <Directory "$WEBROOT">
     RewriteEngine On
+    RewriteRule ^cadastro(?:/|\.(?:hhvm|php|html))?$ vpscloud-cadastro.php [END]
     RewriteRule ^(?:index\.(?:hhvm|php|html))?$ vpscloud-site.php [END]
 </Directory>
 EOF
